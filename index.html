@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Protégete — Estafas con Inteligencia Artificial</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9f6;
+    --bg2: #f3f1ec;
+    --card: #ffffff;
+    --border: #e8e4dc;
+    --accent: #f97316;
+    --accent-light: #fff3e8;
+    --accent2: #ea580c;
+    --green: #16a34a;
+    --green-light: #f0fdf4;
+    --red: #dc2626;
+    --red-light: #fef2f2;
+    --blue: #2563eb;
+    --blue-light: #eff6ff;
+    --yellow: #d97706;
+    --yellow-light: #fffbeb;
+    --text: #1a1a1a;
+    --text2: #4a4a4a;
+    --muted: #9a9a9a;
+    --radius: 16px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 20px rgba(0,0,0,0.1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg2);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .phone {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    background: var(--bg);
+    position: relative;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; flex-direction: column; min-height: 100vh; }
+  .screen.active { display: flex; }
+
+  /* ── HOME ── */
+  .home-hero {
+    background: linear-gradient(150deg, #fff8f2 0%, #fef3e8 100%);
+    padding: 56px 24px 32px;
+    border-bottom: 1.5px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(249,115,22,0.12) 0%, transparent 70%);
+    top: -40px; right: -40px;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--accent-light);
+    border: 1.5px solid rgba(249,115,22,0.25);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 14px;
+  }
+
+  .home-hero h1 {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .home-hero h1 span { color: var(--accent); }
+  .home-hero p {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.6;
+  }
+
+  .home-grid {
+    padding: 20px 16px 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .nav-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 16px;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  .nav-card:active { transform: scale(0.96); box-shadow: none; }
+
+  .nav-card .icon { font-size: 48px; display: block; margin-bottom: 12px; }
+  .nav-card .label {
+    font-weight: 800;
+    font-size: 17px;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .nav-card .sub { font-size: 15px; color: var(--muted); margin-top: 5px; }
+
+  .nav-card.orange { border-color: rgba(249,115,22,0.3); background: linear-gradient(145deg, #fff, #fff8f2); }
+  .nav-card.green-c { border-color: rgba(22,163,74,0.25); background: linear-gradient(145deg, #fff, #f6fdf8); }
+  .nav-card.blue-c { border-color: rgba(37,99,235,0.2); background: linear-gradient(145deg, #fff, #f5f9ff); }
+  .nav-card.purple-c { border-color: rgba(124,58,237,0.2); background: linear-gradient(145deg, #fff, #faf5ff); }
+
+  .nav-card.wide {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    padding: 18px 20px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    border-color: transparent;
+    box-shadow: 0 4px 16px rgba(249,115,22,0.35);
+  }
+  .nav-card.wide .icon { margin: 0; font-size: 32px; flex-shrink: 0; }
+  .nav-card.wide .label { color: white; font-size: 16px; }
+  .nav-card.wide .sub { color: rgba(255,255,255,0.8); font-size: 13px; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 52px 20px 18px;
+    background: var(--card);
+    border-bottom: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+  .back-btn {
+    background: var(--bg2);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    font-size: 26px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s;
+  }
+  .back-btn:active { background: var(--border); }
+  .top-bar h2 {
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--text);
+  }
+
+  .inner-screen { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: 90px; }
+  .screen-body { padding: 20px 16px; flex: 1; }
+
+  /* ── SCAM CARDS ── */
+  .scam-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    margin-bottom: 14px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s;
+  }
+  .scam-card:active { transform: scale(0.98); }
+
+  .scam-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 16px;
+  }
+  .scam-emoji { font-size: 34px; flex-shrink: 0; }
+  .scam-title { font-weight: 800; font-size: 16px; color: var(--text); }
+  .scam-subtitle { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  .scam-pill {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .scam-pill.alto { background: var(--red-light); color: var(--red); }
+  .scam-pill.medio { background: var(--yellow-light); color: var(--yellow); }
+
+  .scam-body {
+    border-top: 1.5px solid var(--border);
+    padding: 16px;
+    display: none;
+    background: #fdfcfa;
+  }
+  .scam-body.open { display: block; }
+
+  .example-box {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.6;
+    font-style: italic;
+    color: #7a1515;
+  }
+
+  .section-label {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 10px;
+    margin-top: 6px;
+  }
+
+  .signal-list { list-style: none; }
+  .signal-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--text2);
+  }
+  .signal-list li .dot { font-size: 12px; margin-top: 3px; flex-shrink: 0; }
+  .signal-list.green li .dot { content: '✅'; }
+
+  /* ── STEPS ── */
+  .step-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .step-num {
+    color: white;
+    font-weight: 800;
+    font-size: 17px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content h3 { font-weight: 800; font-size: 16px; margin-bottom: 4px; }
+  .step-content p { font-size: 14px; color: var(--text2); line-height: 1.5; }
+
+  /* ── CONTACTS ── */
+  .contact-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px solid rgba(37,99,235,0.18);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .contact-card:active { transform: scale(0.97); }
+  .contact-icon { font-size: 30px; flex-shrink: 0; }
+  .contact-name { font-weight: 800; font-size: 15px; }
+  .contact-num { font-size: 14px; color: var(--blue); margin-top: 2px; font-weight: 600; }
+  .contact-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+  /* ── PROTECT ── */
+  .protect-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1.5px solid rgba(22,163,74,0.18);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .protect-icon { font-size: 30px; flex-shrink: 0; }
+  .protect-content h3 { font-weight: 800; font-size: 15px; color: var(--green); margin-bottom: 4px; }
+  .protect-content p { font-size: 14px; color: var(--text2); line-height: 1.5; }
+
+  /* ── QUIZ ── */
+  .quiz-wrap { padding: 20px 16px 90px; }
+  .quiz-progress {
+    display: flex; gap: 6px; justify-content: center; margin-bottom: 22px;
+  }
+  .qp-dot {
+    height: 7px; border-radius: 4px; transition: all 0.3s;
+    background: var(--border);
+  }
+  .qp-dot.done { background: var(--green); width: 28px; }
+  .qp-dot.active { background: var(--accent); width: 28px; }
+  .qp-dot:not(.done):not(.active) { width: 28px; }
+
+  .quiz-q {
+    font-weight: 800;
+    font-size: 19px;
+    line-height: 1.3;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .quiz-scenario {
+    background: var(--yellow-light);
+    border: 1.5px solid rgba(217,119,6,0.25);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #5a3e00;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .quiz-btn {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    padding: 15px 16px;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: var(--shadow);
+  }
+  .quiz-btn:active { transform: scale(0.97); }
+  .quiz-btn.correct { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .quiz-btn.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); font-weight: 700; }
+
+  .quiz-feedback {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text2);
+    display: none;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .quiz-feedback.show { display: block; }
+
+  .quiz-next {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.35);
+    transition: opacity 0.2s;
+  }
+  .quiz-next.show { display: block; }
+
+  .quiz-done { text-align: center; padding: 40px 16px; display: none; }
+  .quiz-done.show { display: block; }
+  .quiz-done .big { font-size: 72px; margin-bottom: 16px; }
+  .quiz-done h2 { font-weight: 800; font-size: 24px; margin-bottom: 8px; color: var(--text); }
+  .quiz-done p { color: var(--text2); font-size: 16px; margin-bottom: 28px; line-height: 1.5; }
+  .quiz-restart {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 16px 36px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(249,115,22,0.35);
+  }
+
+  /* ── BOTTOM NAV ── */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(14px);
+    border-top: 1.5px solid var(--border);
+    display: flex;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.07);
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 0 14px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--muted);
+    transition: color 0.18s;
+  }
+  .nav-item .ni { font-size: 23px; }
+  .nav-item .nl { font-size: 11px; font-weight: 700; margin-top: 3px; }
+  .nav-item.active { color: var(--accent); }
+
+  /* ── MISC ── */
+  .alert-banner {
+    background: var(--red-light);
+    border: 1.5px solid rgba(220,38,38,0.2);
+    border-radius: 12px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: #7a1515;
+    line-height: 1.5;
+  }
+  .alert-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+
+  .green-banner {
+    background: var(--green-light);
+    border: 1.5px solid rgba(22,163,74,0.2);
+    border-radius: 12px;
+    padding: 13px 15px;
+    font-size: 15px;
+    color: #14532d;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--accent2);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .big-emoji-center {
+    font-size: 52px;
+    text-align: center;
+    margin: 16px 0 8px;
+    display: block;
+  }
+  .center-text {
+    text-align: center;
+    color: var(--text2);
+    font-size: 15px;
+    margin-bottom: 22px;
+    line-height: 1.6;
+    padding: 0 8px;
+  }
+
+  h3.section-head {
+    font-weight: 800;
+    font-size: 18px;
+    margin-bottom: 14px;
+    margin-top: 10px;
+    color: var(--text);
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- ══════════ HOME ══════════ -->
+  <div id="home" class="screen active">
+    <div class="home-hero">
+      <div class="hero-badge">🛡️ Guía de Protección Digital</div>
+      <h1>Protégete de las<br><span style="font-size:42px;line-height:1.1;color:var(--red);">Estafas</span><br><span style="color:#1a1a1a;">(IA) Inteligencia Artificial</span></h1>
+      <p>Aprende a identificar fraudes digitales.</p>
+    </div>
+    <div class="home-grid">
+      <div class="nav-card orange" onclick="showScreen('scams')">
+        <span class="icon">🎣</span>
+        <div class="label">Tipos de Estafas</div>
+        <div class="sub">5 fraudes comunes</div>
+      </div>
+      <div class="nav-card green-c" onclick="showScreen('protect')">
+        <span class="icon">🔒</span>
+        <div class="label">Protege tus Datos</div>
+        <div class="sub">Consejos clave</div>
+      </div>
+      <div class="nav-card blue-c" onclick="showScreen('victim')">
+        <span class="icon">🆘</span>
+        <div class="label">Fui víctima</div>
+        <div class="sub">Pasos y contactos</div>
+      </div>
+      <div class="nav-card purple-c" onclick="showScreen('quiz')">
+        <span class="icon">🔍</span>
+        <div class="label">Prueba tu ojo</div>
+        <div class="sub">Quiz rápido</div>
+      </div>
+      <div class="nav-card wide" onclick="showScreen('quiz')">
+        <span class="icon">⚡</span>
+        <div>
+          <div class="label">¿Sabrías detectar una estafa?</div>
+          <div class="sub">Pon a prueba tus conocimientos →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCAMS ══════════ -->
+  <div id="scams" class="screen">
+    <div class="inner-screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>🎣 Tipos de Estafas</h2>
+      </div>
+      <div class="screen-body">
+        <div class="alert-banner">
+          <span class="alert-icon">⚠️</span>
+          La IA hace estas estafas mucho más difíciles de detectar. ¡Toca cada tarjeta para aprender más!
+        </div>
+
+        <!-- Scam 1 -->
+        <div class="scam-card" onclick="toggleScam(this)">
+          <div class="scam-header">
+            <span class="scam-emoji">📞</span>
+            <div>
+              <div class="scam-title">Llamada de Familiar en Peligro</div>
+              <div class="scam-subtitle">Clonación de voz con Inteligencia Artificial</div>
+            </div>
+            <span class="scam-pill alto">🔴 ALTO</span>
+          </div>
+          <div class="scam-body">
+            <span class="tag">Inteligencia Artificial de Voz</span>
+            <div class="section-label">📱 Cómo funciona</div>
+            <div class="example-box">"Mamá, tuve un accidente, estoy en la cárcel. Necesito $500 urgente. No le digas a nadie, ¡por favor ayúdame!"</div>
+            <div class="section-label">🚨 Señales de alerta</div>
+            <ul class="signal-list">
+              <li><span class="dot">🔴</span> Piden dinero con urgencia extrema</li>
+              <li><span class="dot">🔴</span> Te piden guardar secreto a la familia</li>
+              <li><span class="dot">🔴</span> Piden tarjetas de regalo o transferencia</li>
+              <li><span class="dot">🔴</span> La voz suena ligeramente rara o robótica</li>
+            </ul>
+            <div class="section-label" style="margin-top:14px;">✅ Qué hacer</div>
+            <ul class="signal-list green">
+              <li><span class="dot">✅</span> Cuelga y llama directamente al familiar</li>
+              <li><span class="dot">✅</span> Acuerda una palabra secreta con tu familia</li>
+              <li><span class="dot">✅</span> Nunca envíes dinero sin verificar primero</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scam 2 -->
+        <div class="scam-card" onclick="toggleScam(this)">
+          <div class="scam-header">
+            <span class="scam-emoji">🔔</span>
+            <div>
+              <div class="scam-title">Mensaje de tu "Banco"</div>
+              <div class="scam-subtitle">Phishing personalizado con Inteligencia Artificial</div>
+            </div>
+            <span class="scam-pill alto">🔴 ALTO</span>
+          </div>
+          <div class="scam-body">
+            <span class="tag">Inteligencia Artificial Texto</span>
+            <div class="section-label">📱 Cómo funciona</div>
+            <div class="example-box">"Estimado cliente, detectamos actividad sospechosa. Verifica tu cuenta ahora: banco-seguro-mx.net/verifica"</div>
+            <div class="section-label">🚨 Señales de alerta</div>
+            <ul class="signal-list">
+              <li><span class="dot">🔴</span> El enlace no es el sitio oficial del banco</li>
+              <li><span class="dot">🔴</span> Piden contraseña o número de tarjeta</li>
+              <li><span class="dot">🔴</span> Amenazan con "bloquear tu cuenta"</li>
+              <li><span class="dot">🔴</span> El número del remitente tiene dígitos raros</li>
+            </ul>
+            <div class="section-label" style="margin-top:14px;">✅ Qué hacer</div>
+            <ul class="signal-list green">
+              <li><span class="dot">✅</span> Llama al número del reverso de tu tarjeta</li>
+              <li><span class="dot">✅</span> Nunca hagas clic en el enlace del mensaje</li>
+              <li><span class="dot">✅</span> Escribe tú mismo la dirección del banco</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scam 3 -->
+        <div class="scam-card" onclick="toggleScam(this)">
+          <div class="scam-header">
+            <span class="scam-emoji">🎭</span>
+            <div>
+              <div class="scam-title">Videollamada Falsa (Deepfake)</div>
+              <div class="scam-subtitle">Cara y voz generadas por IA</div>
+            </div>
+            <span class="scam-pill alto">🔴 ALTO</span>
+          </div>
+          <div class="scam-body">
+            <span class="tag">Deepfake — Inteligencia Artificial</span>
+            <div class="section-label">📱 Cómo funciona</div>
+            <div class="example-box">Una videollamada donde aparece "tu jefe" o "un familiar" pidiéndote una transferencia urgente o información confidencial.</div>
+            <div class="section-label">🚨 Señales de alerta</div>
+            <ul class="signal-list">
+              <li><span class="dot">🔴</span> El parpadeo o expresión facial se ve raro</li>
+              <li><span class="dot">🔴</span> Los bordes de la cara están borrosos</li>
+              <li><span class="dot">🔴</span> La imagen se congela cuando hablan</li>
+              <li><span class="dot">🔴</span> La petición parece fuera de lo normal</li>
+            </ul>
+            <div class="section-label" style="margin-top:14px;">✅ Qué hacer</div>
+            <ul class="signal-list green">
+              <li><span class="dot">✅</span> Haz una pregunta personal que solo esa persona sabe</li>
+              <li><span class="dot">✅</span> Cuelga y llama al número que ya conoces</li>
+              <li><span class="dot">✅</span> Nunca transfieras dinero solo por videollamada</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scam 4 -->
+        <div class="scam-card" onclick="toggleScam(this)">
+          <div class="scam-header">
+            <span class="scam-emoji">💰</span>
+            <div>
+              <div class="scam-title">Inversión "Garantizada"</div>
+              <div class="scam-subtitle">Fraudes de criptomonedas e IA</div>
+            </div>
+            <span class="scam-pill medio">🟡 MEDIO</span>
+          </div>
+          <div class="scam-body">
+            <span class="tag">Fraude Financiero</span>
+            <div class="section-label">📱 Cómo funciona</div>
+            <div class="example-box">"Una IA especial genera ganancias del 40% al mes. ¡Solo invierte $200 hoy y duplica tu dinero en semanas!"</div>
+            <div class="section-label">🚨 Señales de alerta</div>
+            <ul class="signal-list">
+              <li><span class="dot">🔴</span> Prometen ganancias garantizadas o sin riesgo</li>
+              <li><span class="dot">🔴</span> Presionan para invertir "hoy mismo"</li>
+              <li><span class="dot">🔴</span> Te piden invitar a amigos y familia</li>
+              <li><span class="dot">🔴</span> No tienen dirección física ni registro oficial</li>
+            </ul>
+            <div class="section-label" style="margin-top:14px;">✅ Qué hacer</div>
+            <ul class="signal-list green">
+              <li><span class="dot">✅</span> Si suena demasiado bueno, es estafa</li>
+              <li><span class="dot">✅</span> Consulta a tu banco antes de invertir</li>
+              <li><span class="dot">✅</span> Verifica si la empresa está registrada</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scam 5 -->
+        <div class="scam-card" onclick="toggleScam(this)">
+          <div class="scam-header">
+            <span class="scam-emoji">💻</span>
+            <div>
+              <div class="scam-title">Soporte Técnico Falso</div>
+              <div class="scam-subtitle">Acceso remoto no autorizado</div>
+            </div>
+            <span class="scam-pill medio">🟡 MEDIO</span>
+          </div>
+          <div class="scam-body">
+            <span class="tag">Soporte Falso</span>
+            <div class="section-label">📱 Cómo funciona</div>
+            <div class="example-box">"⚠️ Tu computadora tiene un virus. Llama a este número AHORA para soporte de Microsoft: 1-800-XXX-XXXX"</div>
+            <div class="section-label">🚨 Señales de alerta</div>
+            <ul class="signal-list">
+              <li><span class="dot">🔴</span> Microsoft o Apple nunca llaman sin ser contactados</li>
+              <li><span class="dot">🔴</span> Piden acceso remoto a tu dispositivo</li>
+              <li><span class="dot">🔴</span> Cobran por arreglar un problema que inventaron</li>
+            </ul>
+            <div class="section-label" style="margin-top:14px;">✅ Qué hacer</div>
+            <ul class="signal-list green">
+              <li><span class="dot">✅</span> Cierra la ventana sin llamar a nadie</li>
+              <li><span class="dot">✅</span> Nunca des acceso remoto a desconocidos</li>
+              <li><span class="dot">✅</span> Si tienes dudas, ve a una tienda oficial</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ QUIZ ══════════ -->
+  <div id="quiz" class="screen">
+    <div class="inner-screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>🔍 ¿Puedes detectarlas?</h2>
+      </div>
+      <div class="quiz-wrap">
+        <div id="quiz-game">
+          <div class="quiz-progress" id="qprogress"></div>
+          <div class="quiz-q" id="quiz-question"></div>
+          <div class="quiz-scenario" id="quiz-scenario"></div>
+          <div class="quiz-options" id="quiz-opts"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+          <button class="quiz-next" id="quiz-next" onclick="nextQuestion()">Siguiente →</button>
+        </div>
+        <div class="quiz-done" id="quiz-done">
+          <div class="big" id="quiz-done-emoji">🏆</div>
+          <h2 id="quiz-score-msg"></h2>
+          <p id="quiz-score-sub"></p>
+          <button class="quiz-restart" onclick="startQuiz()">Intentar de nuevo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ VICTIM ══════════ -->
+  <div id="victim" class="screen">
+    <div class="inner-screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>🆘 Fui víctima, ¿qué hago?</h2>
+      </div>
+      <div class="screen-body">
+        <span class="big-emoji-center">😟 → 💪</span>
+        <p class="center-text">No estás solo/a. Aquí tienes los pasos a seguir <strong>de inmediato.</strong></p>
+
+        <h3 class="section-head">Pasos inmediatos</h3>
+
+        <div class="step-card">
+          <div class="step-num" style="background:#94a3b8">1</div>
+          <div class="step-content">
+            <h3>Mantén la calma</h3>
+            <p>Respira. Actuar con pánico puede empeorar las cosas. Toma unos minutos antes de actuar.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num" style="background:var(--red)">2</div>
+          <div class="step-content">
+            <h3>Bloquea tus cuentas bancarias</h3>
+            <p>Llama a tu banco <strong>inmediatamente</strong> para bloquear tarjetas y detener transferencias.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num" style="background:var(--blue)">3</div>
+          <div class="step-content">
+            <h3>Cambia tus contraseñas</h3>
+            <p>Cambia las contraseñas de email, banco y redes sociales desde un dispositivo seguro.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num" style="background:var(--yellow)">4</div>
+          <div class="step-content">
+            <h3>Guarda las evidencias</h3>
+            <p>Toma capturas de pantalla de mensajes, correos o llamadas. Las necesitarás para el reporte.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-num" style="background:var(--green)">5</div>
+          <div class="step-content">
+            <h3>Repórtalo a las autoridades</h3>
+            <p>Denuncia el fraude. Aunque no recuperes el dinero, evitas que otros sean víctimas.</p>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <h3 class="section-head">📞 Contactos de Ayuda</h3>
+        <div class="green-banner">💡 Guarda estos números <strong>antes</strong> de necesitarlos. La velocidad es clave.</div>
+
+        <div class="contact-card">
+          <span class="contact-icon">🏦</span>
+          <div>
+            <div class="contact-name">Tu Banco</div>
+            <div class="contact-num">Número al reverso de tu tarjeta</div>
+            <div class="contact-desc">Para bloquear tarjetas y reportar fraudes</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">👮</span>
+          <div>
+            <div class="contact-name">Policía / Emergencias</div>
+            <div class="contact-num">911</div>
+            <div class="contact-desc">Para delitos en curso o amenazas</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">🏛️</span>
+          <div>
+            <div class="contact-name">FTC (EE.UU.) — En Español</div>
+            <div class="contact-num">reportfraud.ftc.gov</div>
+            <div class="contact-desc">Reporte oficial de fraudes y estafas</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <span class="contact-icon">📱</span>
+          <div>
+            <div class="contact-name">FBI — Crímenes por Internet</div>
+            <div class="contact-num">ic3.gov</div>
+            <div class="contact-desc">Para estafas cometidas por internet</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ PROTECT ══════════ -->
+  <div id="protect" class="screen">
+    <div class="inner-screen">
+      <div class="top-bar">
+        <button class="back-btn" onclick="showScreen('home')">←</button>
+        <h2>🔒 Protege tus Datos</h2>
+      </div>
+      <div class="screen-body">
+        <span class="big-emoji-center">🛡️</span>
+        <p class="center-text">Pequeños cambios hacen una gran diferencia. Aquí lo más importante:</p>
+
+        <div class="protect-card">
+          <span class="protect-icon">🔑</span>
+          <div class="protect-content">
+            <h3>Contraseñas fuertes</h3>
+            <p>Usa contraseñas diferentes para cada sitio. Mezcla letras, números y símbolos. "Google Password Manager" las recuerda por ti.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">📲</span>
+          <div class="protect-content">
+            <h3>Verificación en 2 pasos</h3>
+            <p>Actívala en tu email y banco. Así aunque roben tu contraseña, no podrán entrar sin tu teléfono.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">🤐</span>
+          <div class="protect-content">
+            <h3>Nunca compartas esto</h3>
+            <p>Tu contraseña · Número completo de tarjeta · PIN · Número de seguro social · Códigos de verificación por SMS.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">📶</span>
+          <div class="protect-content">
+            <h3>Cuidado con el WiFi público</h3>
+            <p>Nunca uses internet de cafés o aeropuertos para tu banco. Usa los datos de tu celular para operaciones importantes.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">🔄</span>
+          <div class="protect-content">
+            <h3>Mantén todo actualizado</h3>
+            <p>Las actualizaciones corrigen problemas de seguridad. Actívalas cuando tu teléfono o app te lo pida.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">📧</span>
+          <div class="protect-content">
+            <h3>Desconfía de links en correos</h3>
+            <p>Antes de tocar un enlace, fíjate en la dirección completa. Si parece raro o desconocido, no lo abras.</p>
+          </div>
+        </div>
+        <div class="protect-card">
+          <span class="protect-icon">📸</span>
+          <div class="protect-content">
+            <h3>Cuida lo que publicas</h3>
+            <p>Los estafadores usan tu nombre, fotos y datos de redes sociales para atacar a ti o a tu familia.</p>
+          </div>
+        </div>
+
+        <div class="green-banner" style="margin-top:4px;">
+          💡 <strong>Regla de oro:</strong> Si algo te pide actuar con urgencia, <strong>para, respira y verifica</strong> antes de hacer cualquier cosa.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════ BOTTOM NAV ══════════ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="showScreen('home')">
+      <span class="ni">🏠</span><span class="nl">Inicio</span>
+    </button>
+    <button class="nav-item" id="nav-scams" onclick="showScreen('scams')">
+      <span class="ni">🎣</span><span class="nl">Estafas</span>
+    </button>
+    <button class="nav-item" id="nav-quiz" onclick="showScreen('quiz')">
+      <span class="ni">🔍</span><span class="nl">Quiz</span>
+    </button>
+    <button class="nav-item" id="nav-victim" onclick="showScreen('victim')">
+      <span class="ni">🆘</span><span class="nl">Ayuda</span>
+    </button>
+    <button class="nav-item" id="nav-protect" onclick="showScreen('protect')">
+      <span class="ni">🔒</span><span class="nl">Proteger</span>
+    </button>
+  </nav>
+
+</div>
+
+<script>
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+  if (id === 'quiz') startQuiz();
+}
+
+function toggleScam(card) {
+  card.querySelector('.scam-body').classList.toggle('open');
+}
+
+const questions = [
+  {
+    q: "¿Qué harías en esta situación?",
+    scenario: "Recibes un mensaje: \"Hola, soy María de Recursos Humanos. Hubo un error en tu nómina. Envíame tu número de cuenta para hacer la corrección de inmediato.\"",
+    options: ["Responder con mi número de cuenta", "Llamar a RRHH por el número oficial de la empresa", "Escribir a la dirección de correo que usaron"],
+    correct: 1,
+    feedback: "✅ ¡Correcto! Siempre verifica por un canal oficial que tú ya conoces. Los estafadores crean urgencia para que no pienses bien."
+  },
+  {
+    q: "Tu sobrino llama llorando desde un número desconocido",
+    scenario: "\"Tío, tuve un accidente y me detuvieron. Necesito $800 en tarjetas de regalo para pagar la fianza. Por favor, no le digas a mis papás todavía.\"",
+    options: ["Ir a comprar las tarjetas de regalo rápido", "Colgar y llamar directamente a tu sobrino a su número", "Mandar el dinero por transferencia"],
+    correct: 1,
+    feedback: "✅ ¡Exacto! Esta es la estafa del 'familiar en peligro'. Cuelga siempre y marca al familiar directamente. Nadie paga fianzas con tarjetas de regalo."
+  },
+  {
+    q: "Ves este anuncio en Facebook",
+    scenario: "\"💰 INCREÍBLE: Nuestra Inteligencia Artificial invierte por ti y genera el 35% mensual GARANTIZADO. Sin riesgo. ¡Solo quedan 5 cupos! Invierte $300 hoy.\"",
+    options: ["Invertir rápido antes de que se acaben los cupos", "Investigar en Google si la empresa existe y está registrada", "Pedir más información antes de decidir"],
+    correct: 1,
+    feedback: "✅ ¡Bien hecho! Ninguna inversión garantiza ganancias fijas. Los \"cupos limitados\" son presión para que no pienses. Siempre investiga antes."
+  },
+  {
+    q: "Aparece este mensaje en tu computadora",
+    scenario: "\"⚠️ ALERTA DE VIRUS: Tu computadora está infectada. Llama a soporte de Microsoft ahora: 1-888-555-0199. No apagues el equipo.\"",
+    options: ["Llamar inmediatamente al número que aparece", "Cerrar la ventana y no llamar a nadie", "Apagar la computadora primero"],
+    correct: 1,
+    feedback: "✅ ¡Perfecto! Microsoft y Apple nunca envían alertas así. Es soporte técnico falso. Cierra la ventana y no llames."
+  },
+  {
+    q: "Un correo de tu banco dice...",
+    scenario: "\"Estimado cliente: Detectamos actividad sospechosa. Su cuenta será suspendida en 24 horas si no verifica aquí: seguridad-banco-mx.net/verifica\"",
+    options: ["Hacer clic rápido para no perder el acceso", "Abrir una nueva pestaña y entrar al banco escribiendo la dirección yo mismo", "Responder el correo con mis datos"],
+    correct: 1,
+    feedback: "✅ ¡Excelente! El enlace falso es la trampa. Los bancos reales usan su dominio oficial. Siempre escribe tú mismo la dirección del banco."
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function startQuiz() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('quiz-game').style.display = 'block';
+  document.getElementById('quiz-done').classList.remove('show');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = questions[current];
+  let dots = '';
+  questions.forEach((_, i) => {
+    let cls = i < current ? 'done' : i === current ? 'active' : '';
+    dots += `<div class="qp-dot ${cls}"></div>`;
+  });
+  document.getElementById('qprogress').innerHTML = dots;
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-scenario').textContent = q.scenario;
+  let opts = '';
+  q.options.forEach((o, i) => {
+    opts += `<button class="quiz-btn" onclick="answer(${i})">${o}</button>`;
+  });
+  document.getElementById('quiz-opts').innerHTML = opts;
+  document.getElementById('quiz-feedback').classList.remove('show');
+  document.getElementById('quiz-next').classList.remove('show');
+}
+
+function answer(idx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  document.querySelectorAll('.quiz-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.correct) btn.classList.add('correct');
+    else if (i === idx) btn.classList.add('wrong');
+  });
+  if (idx === q.correct) score++;
+  const fb = document.getElementById('quiz-feedback');
+  fb.textContent = idx === q.correct ? q.feedback : "❌ No exactamente. " + q.feedback;
+  fb.classList.add('show');
+  const nextBtn = document.getElementById('quiz-next');
+  nextBtn.textContent = current < questions.length - 1 ? 'Siguiente →' : 'Ver resultado';
+  nextBtn.classList.add('show');
+}
+
+function nextQuestion() {
+  current++;
+  if (current >= questions.length) showResult();
+  else renderQuestion();
+}
+
+function showResult() {
+  document.getElementById('quiz-game').style.display = 'none';
+  const done = document.getElementById('quiz-done');
+  done.classList.add('show');
+  const pct = score / questions.length;
+  document.getElementById('quiz-done-emoji').textContent = pct >= 0.8 ? '🏆' : pct >= 0.6 ? '👍' : '📚';
+  document.getElementById('quiz-score-msg').textContent = pct >= 0.8 ? `¡Excelente! ${score} de ${questions.length} correctas` : pct >= 0.6 ? `¡Bien! ${score} de ${questions.length} correctas` : `${score} de ${questions.length} correctas`;
+  document.getElementById('quiz-score-sub').textContent = pct >= 0.8 ? 'Estás bien protegido/a. ¡Comparte esto con tu familia!' : pct >= 0.6 ? 'Vas bien. Revisa la sección de Estafas para mejorar.' : 'Te recomendamos leer la sección de Estafas para estar más seguro/a.';
+}
+
+startQuiz();
+</script>
+</body>
+</html>
